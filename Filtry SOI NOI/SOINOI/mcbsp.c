@@ -134,7 +134,7 @@ MCBSP_Config MCBSP_cfg1 = {
         MCBSP_FMKS(RCR, RWDLEN2, DEFAULT)       |
         MCBSP_FMKS(RCR, RCOMPAND, MSB)          |
         MCBSP_FMKS(RCR, RFIG, NO)               |
-        MCBSP_FMKS(RCR, RDATDLY, 0BIT)          |
+        MCBSP_FMKS(RCR, RDATDLY, 1BIT)          |
         MCBSP_FMKS(RCR, RFRLEN1, OF(1))         |
         MCBSP_FMKS(RCR, RWDLEN1, 16BIT)         |
         MCBSP_FMKS(RCR, RWDREVRS, DISABLE),
@@ -144,7 +144,7 @@ MCBSP_Config MCBSP_cfg1 = {
         MCBSP_FMKS(XCR, XWDLEN2, DEFAULT)       |
         MCBSP_FMKS(XCR, XCOMPAND, MSB)          |
         MCBSP_FMKS(XCR, XFIG, NO)               |
-        MCBSP_FMKS(XCR, XDATDLY, 0BIT)          |
+        MCBSP_FMKS(XCR, XDATDLY, 1BIT)          |
         MCBSP_FMKS(XCR, XFRLEN1, OF(1))         |
         MCBSP_FMKS(XCR, XWDLEN1, 16BIT)         |
         MCBSP_FMKS(XCR, XWDREVRS, DISABLE),
@@ -182,16 +182,16 @@ MCBSP_Config MCBSP_cfg1 = {
  */
 
 AIC23_Params AIC23_cfg = {
-    0x0017, // 0 DSK6713_AIC23_LEFTINVOL  Glosnosc lewego wejscia liniowego
-    0x0017, // 1 DSK6713_AIC23_RIGHTINVOL Glosnosc prawego wejscia liniowego
-    0x007f, // 2 DSK6713_AIC23_LEFTHPVOL  Glosnosc lewego wyjscia sluchawkowego
-    0x007f, // 3 DSK6713_AIC23_RIGHTHPVOL Glosnosc prawego wyjscia sluchawkowego
-    0x0011, // 4 DSK6713_AIC23_ANAPATH    Konfiguracja polaczen analogowych
-    0x0000, // 5 DSK6713_AIC23_DIGPATH    Konfiguracja wewnetrznych ukladow cyfrowych
-    0x0000, // 6 DSK6713_AIC23_POWERDOWN  Kontrola poboru mocy
-    0x0043, // 7 DSK6713_AIC23_DIGIF      Konfiguracja cyfrowego interfejsu audio
-    0x0001, // 8 DSK6713_AIC23_SAMPLERATE Konfiguracja szybkosci probkowania
-    0x0001  // 9 DSK6713_AIC23_DIGACT     Aktywacja interfejsu cyfrowego
+    0x0017, // 0 DSK6713_AIC23_LEFTINVOL  Left line input volume (0 dB)
+    0x0017, // 1 DSK6713_AIC23_RIGHTINVOL Right line input volume (0 dB)
+    0x00F9, // 2 DSK6713_AIC23_LEFTHPVOL  Left headphone volume (0 dB, zero-cross enabled)
+    0x00F9, // 3 DSK6713_AIC23_RIGHTHPVOL Right headphone volume (0 dB, zero-cross enabled)
+    0x0012, // 4 DSK6713_AIC23_ANAPATH    LINE input selected, DAC enabled, no bypass/sidetone
+    0x0000, // 5 DSK6713_AIC23_DIGPATH    No de-emphasis, no soft mute, no highpass
+    0x0000, // 6 DSK6713_AIC23_POWERDOWN  All sections powered on
+    0x0043, // 7 DSK6713_AIC23_DIGIF      DSP mode, 16-bit, slave
+    0x0001, // 8 DSK6713_AIC23_SAMPLERATE USB mode, 48 kHz
+    0x0001  // 9 DSK6713_AIC23_DIGACT     Digital interface activated
 };
 
 
