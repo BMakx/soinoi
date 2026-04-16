@@ -8,7 +8,7 @@ void init_circular_buffer(CIRCBUFFER *b, Int16 *buf, int N)
 }
 int circ_put(CIRCBUFFER* b, Int16 data)
 {
-	if(b->w==(b->r-1)&(b->L-1))
+	if(b->w==((b->r-1)&(b->L-1)))
 		return 1;
 	b->buf[b->w]=data;
 	b->w=(b->w+1)&(b->L-1);

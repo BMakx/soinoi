@@ -1,7 +1,6 @@
 #include <csl.h>
 #include <csl_irq.h>
 
-#include <stdio.h>
 #include <math.h>
 #include <stdint.h>
 #define PI 3.1415926535897932384626433832795028841971693993751058209
@@ -13,15 +12,25 @@ int M;
 float x[8192];
 int p=0;
 
-#define NUM_TAPS 11
+/*
+ * 5 kHz lowpass FIR filter @ 48 kHz sampling rate.
+ * 51-tap Hamming-windowed sinc design, Q15 coefficients.
+ * Passband: 0-4 kHz (~flat), -6 dB at 5 kHz, >55 dB stopband attenuation.
+ */
+#define NUM_TAPS 51
 
 const int16_t h[NUM_TAPS] = {
-42, -374, -978, 1776, 9181, 13653, 9181,  1776, -978,  -374,   42
-
+      -20,      0,     26,     51,     63,     44,    -15,   -101,
+     -178,   -194,   -106,     87,    325,    494,    470,    184,
+     -326,   -887,  -1229,  -1075,   -248,   1228,   3104,   4958,
+     6319,   6818,   6319,   4958,   3104,   1228,   -248,  -1075,
+    -1229,   -887,   -326,    184,    470,    494,    325,     87,
+     -106,   -194,   -178,   -101,    -15,     44,     63,     51,
+       26,      0,    -20
 };
 
-Int16 delay_line[NUM_TAPS] = {0};
-uint16_t current_index = 0; // Wskazuje na najnowsz¹ próbkê x[n]
+Int16 delay_line[2][NUM_TAPS];
+uint16_t current_index[2] = {0, 0};
 
 
 
@@ -90,35 +99,31 @@ void sincfilter(float fs, float fc, int N)
 }
 
 
-float FIR(Int16 new_sample)
+Int16 FIR(Int16 new_sample, int ch)
 {
-	int32_t accumulator = 0; // Przechowuje wynik sumy
-		uint16_t buffer_idx;
-		uint16_t i;
+	int32_t accumulator = 0;
+	uint16_t buffer_idx;
+	uint16_t i;
 
-		// Zapis x[n] do pamiêci historii sygna³u
-		delay_line[current_index] = new_sample;
-		buffer_idx = current_index;
+	delay_line[ch][current_index[ch]] = new_sample;
+	buffer_idx = current_index[ch];
 
-		//SPLOT: y[n] = Sum(h[k] * x[n-k])
-		for (i = 0; i < NUM_TAPS; i++) {
-			accumulator += (int32_t)h[i] * delay_line[buffer_idx];
+	for (i = 0; i < NUM_TAPS; i++) {
+		accumulator += (int32_t)h[i] * (int32_t)delay_line[ch][buffer_idx];
 
-			// bufor ko³owy
-			if (buffer_idx == 0) {
-				buffer_idx = NUM_TAPS - 1;
-			} else {
-				buffer_idx--;
-			}
+		if (buffer_idx == 0) {
+			buffer_idx = NUM_TAPS - 1;
+		} else {
+			buffer_idx--;
 		}
+	}
 
-		current_index++;
-		if (current_index >= NUM_TAPS) {
-			current_index = 0;
-		}
+	current_index[ch]++;
+	if (current_index[ch] >= NUM_TAPS) {
+		current_index[ch] = 0;
+	}
 
-		//Q15
-		return (int16_t)(accumulator >> 15);
+	return (Int16)(accumulator >> 15);
 }
 
 float IIR(float xx)

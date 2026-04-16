@@ -25,15 +25,13 @@ void IIR4th(double fs, double fc);
  */
 void sincfilter(float fs, float fc, int N);
 
-/*!\fn float FIR(float xx)
- * \brief Funkcja powinna realizowac filtr SOI
- * \param xx Biezaca probka sygnalu
- * \return Probka sygnalu wyjsciowego
- * \details
- * Funkcja powinna wykorzystywac tablice b i bufor kolowy x (zmienne globalne) do realizacji filtru SOI
- * Pozycje w buforze x okresla zmienna globalna p
+/*!\fn Int16 FIR(Int16 xx, int ch)
+ * \brief Funkcja realizujaca filtr SOI (dolnoprzepustowy 5kHz)
+ * \param xx Biezaca probka sygnalu (16-bit)
+ * \param ch Numer kanalu (0=lewy, 1=prawy) - oddzielne linie opoznien
+ * \return Probka sygnalu wyjsciowego (16-bit)
  */
-float FIR(float xx);
+Int16 FIR(Int16 xx, int ch);
 
 /*!\fn float IIR(float xx)
  * \brief Funkcja powinna realizowac filtr NOI
