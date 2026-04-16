@@ -1,0 +1,436 @@
+******************************************************************************
+               TMS320C6x Linker PC v7.4.4                      
+******************************************************************************
+>> Linked Tue May 17 21:38:50 2016
+
+OUTPUT FILE NAME:   <CircularBuffer.out>
+ENTRY POINT SYMBOL: "_c_int00"  address: 00005fe0
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  IRAM                  00000000   00030000  0000772c  000288d4  RWIX
+  L2RAM                 00030000   00010000  00000000  00010000  RWIX
+  EMIFCE0               80000000   10000000  00000000  10000000  RWIX
+  EMIFCE1               90000000   10000000  00000000  10000000  RWIX
+  EMIFCE2               a0000000   10000000  00000000  10000000  RWIX
+  EMIFCE3               b0000000   10000000  00000000  10000000  RWIX
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.text      0    00000000    00006640     
+                  00000000    00000d80     filters.obj (.text)
+                  00000d80    00000740     rts6200.lib : divd.obj (.text:__divd)
+                  000014c0    000006e0                 : cos.obj (.text:_cos)
+                  00001ba0    00000640                 : sin.obj (.text:_sin)
+                  000021e0    000004c0                 : divf.obj (.text:__divf)
+                  000026a0    00000460     mcbsp.obj (.text)
+                  00002b00    00000440     rts6200.lib : addf.obj (.text:__addf)
+                  00002f40    00000320                 : frcaddd.obj (.text:__frcaddd)
+                  00003260    00000320                 : mpyd.obj (.text:__mpyd)
+                  00003580    00000300                 : addd.obj (.text:__addd)
+                  00003880    000002c0     mcbsp.obj (.text:retain)
+                  00003b40    00000260     rts6200.lib : mpyf.obj (.text:__mpyf)
+                  00003da0    00000240                 : memcpy62.obj (.text:_memcpy)
+                  00003fe0    00000220     csl6713.lib : csl.obj (.text:__CSL_init)
+                  00004200    000001e0     circbuf.obj (.text)
+                  000043e0    00000020     IRQ.obj (.text)
+                  00004400    00000200     IRQ.obj (.text:vecs)
+                  00004600    000001e0     main.obj (.text)
+                  000047e0    000001c0     csl6713.lib : csl_irq.obj (.text:_IRQ_map)
+                  000049a0    000001c0                 : csl_irq.obj (.text:_mux2Tables)
+                  00004b60    000001a0                 : csl_mcbsp.obj (.text:_MCBSP_reset)
+                  00004d00    000001a0     rts6200.lib : round.obj (.text:__nround)
+                  00004ea0    00000160                 : frcmpyd_div.obj (.text:__frcmpyd_div)
+                  00005000    00000140     csl6713.lib : csl_timer.obj (.text:_TIMER_open)
+                  00005140    00000140     rts6200.lib : frcmpyd.obj (.text:__frcmpyd)
+                  00005280    00000120     csl6713.lib : csl_timer.obj (.text:_TIMER_reset)
+                  000053a0    00000100                 : csl_mcbsp.obj (.text:_MCBSP_open)
+                  000054a0    00000100                 : csl_mcbsp.obj (.text:_MCBSP_start)
+                  000055a0    00000100     rts6200.lib : autoinit.obj (.text:__auto_init)
+                  000056a0    00000100                 : cmpd.obj (.text:__cmpd)
+                  000057a0    000000e0                 : exit.obj (.text:_exit)
+                  00005880    000000e0                 : modf.obj (.text:_modf)
+                  00005960    000000c0                 : cvtdf.obj (.text:__cvtdf)
+                  00005a20    000000c0                 : fixdi.obj (.text:__fixdi)
+                  00005ae0    000000c0                 : cpy_tbl.obj (.text:_copy_in)
+                  00005ba0    000000a0     csl6713.lib : csl_mcbsp.obj (.text:_MCBSP_config)
+                  00005c40    000000a0                 : csl_irq.obj (.text:__IRQ_init)
+                  00005ce0    000000a0     rts6200.lib : fixfi.obj (.text:__fixfi)
+                  00005d80    000000a0                 : mpyll.obj (.text:__mpyll)
+                  00005e20    000000a0                 : renormd.obj (.text:__renormd)
+                  00005ec0    000000a0     csl6713.lib : csl_irq.obj (.text:_setMux)
+                  00005f60    00000080     rts6200.lib : cpp_init.obj (.text:___TI_cpp_init)
+                  00005fe0    00000080                 : boot.obj (.text:_c_int00)
+                  00006060    00000060                 : cvtfd.obj (.text:__cvtfd)
+                  000060c0    00000060                 : fltid.obj (.text:__fltid)
+                  00006120    00000060                 : fltif.obj (.text:__fltif)
+                  00006180    00000060                 : frcmpyf.obj (.text:__frcmpyf)
+                  000061e0    00000060                 : subd.obj (.text:__subd)
+                  00006240    00000060     signals.obj (.text)
+                  000062a0    00000040     csl6713.lib : csl_irq.obj (.text:_IRQ_enable)
+                  000062e0    00000040                 : csl_irq.obj (.text:_IRQ_reset)
+                  00006320    00000040                 : csl_irq.obj (.text:_IRQ_resetAll)
+                  00006360    00000040     rts6200.lib : args_main.obj (.text:__args_main)
+                  000063a0    00000040                 : frcmpyf_div.obj (.text:__frcmpyf_div)
+                  000063e0    00000040                 : negd.obj (.text:__negd)
+                  00006420    00000040                 : subf.obj (.text:__subf)
+                  00006460    00000040                 : trunc.obj (.text:__trunc)
+                  000064a0    00000040     timer.obj (.text:retain)
+                  000064e0    00000020     csl6713.lib : csl.obj (.text:_CSL6713_LIB_)
+                  00006500    00000020                 : csl_irq.obj (.text:_IRQ_globalEnable)
+                  00006520    00000020                 : csl_irq.obj (.text:_IRQ_nmiEnable)
+                  00006540    00000020                 : csl_irq.obj (.text:_IRQ_setVecs)
+                  00006560    00000020                 : csl_mcbsp.obj (.text:_MCBSP_getRcvEventId)
+                  00006580    00000020                 : csl_mcbsp.obj (.text:_MCBSP_getXmtEventId)
+                  000065a0    00000020                 : csl_mcbsp.obj (.text:_MCBSP_read)
+                  000065c0    00000020                 : csl_mcbsp.obj (.text:_MCBSP_write)
+                  000065e0    00000020                 : csl_mcbsp.obj (.text:_MCBSP_xrdy)
+                  00006600    00000020     rts6200.lib : exit.obj (.text:_abort)
+                  00006620    00000020     csl6713.lib : csl_irq.obj (.text)
+
+.data      0    00000000    00000000     UNINITIALIZED
+
+.pinit     0    00000000    00000000     UNINITIALIZED
+
+.far       0    00006640    000008e0     UNINITIALIZED
+                  00006640    00000414     filters.obj (.far)
+                  00006a54    00000288     mcbsp.obj (.far)
+                  00006cdc    000000f4     csl6713.lib : csl_irq.obj (.far)
+                  00006dd0    00000040     rts6200.lib : cos.obj (.far)
+                  00006e10    00000040                 : sin.obj (.far)
+                  00006e50    00000040     timer.obj (.far)
+                  00006e90    00000038     csl6713.lib : csl_mcbsp.obj (.far)
+                  00006ec8    00000028                 : csl.obj (.far)
+                  00006ef0    00000024                 : csl_timer.obj (.far)
+                  00006f14    0000000c     rts6200.lib : exit.obj (.far)
+
+.stack     0    00006f20    00000400     UNINITIALIZED
+                  00006f20    00000008     rts6200.lib : boot.obj (.stack)
+                  00006f28    000003f8     --HOLE--
+
+.cinit     0    00007320    000003d4     
+                  00007320    0000012c     csl6713.lib : csl_irq.obj (.cinit)
+                  0000744c    00000004     --HOLE-- [fill = 0]
+                  00007450    00000080     mcbsp.obj (.cinit)
+                  000074d0    00000054     csl6713.lib : csl_mcbsp.obj (.cinit)
+                  00007524    00000004     --HOLE-- [fill = 0]
+                  00007528    00000054     timer.obj (.cinit)
+                  0000757c    00000004     --HOLE-- [fill = 0]
+                  00007580    0000004c     csl6713.lib : csl_timer.obj (.cinit)
+                  000075cc    00000004     --HOLE-- [fill = 0]
+                  000075d0    00000048     rts6200.lib : cos.obj (.cinit)
+                  00007618    00000048                 : sin.obj (.cinit)
+                  00007660    0000003c     csl6713.lib : csl.obj (.cinit)
+                  0000769c    00000004     --HOLE-- [fill = 0]
+                  000076a0    0000002c     rts6200.lib : exit.obj (.cinit)
+                  000076cc    00000004     --HOLE-- [fill = 0]
+                  000076d0    0000000c     filters.obj (.cinit)
+                  000076dc    00000004     --HOLE-- [fill = 0]
+                  000076e0    0000000c     signals.obj (.cinit)
+                  000076ec    00000004     --HOLE-- [fill = 0]
+                  000076f0    00000004     (.pad.cinit) [fill = 0]
+
+.bss       0    000076f4    00000028     UNINITIALIZED
+                  000076f4    00000010     mcbsp.obj (.bss)
+                  00007704    0000000c     timer.obj (.bss)
+                  00007710    00000008     filters.obj (.bss)
+                  00007718    00000004     signals.obj (.bss)
+
+.const     0    0000771c    00000010     
+                  0000771c    00000008     rts6200.lib : divd.obj (.const:.string:_initial_approx$1)
+                  00007724    00000008                 : divf.obj (.const:.string:_initial_approx$1)
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address    name
+--------   ----
+000076f4   $bss
+000076f4   .bss
+00000000   .data
+00000000   .text
+00006600   C$$EXIT
+00006cb4   _AIC23_cfg
+000064e0   _CSL6713_LIB_
+00000afc   _FIR
+00000bec   _IIR
+00000000   _IIR4th
+000062a0   _IRQ_enable
+00006500   _IRQ_globalEnable
+000047e0   _IRQ_map
+00006520   _IRQ_nmiEnable
+000062e0   _IRQ_reset
+00006320   _IRQ_resetAll
+00004400   _IRQ_service
+00006540   _IRQ_setVecs
+00007714   _M
+00006c74   _MCBSP_cfg0
+00006c94   _MCBSP_cfg1
+00005ba0   _MCBSP_config
+00006560   _MCBSP_getRcvEventId
+00006580   _MCBSP_getXmtEventId
+000053a0   _MCBSP_open
+000065a0   _MCBSP_read
+00004b60   _MCBSP_reset
+000054a0   _MCBSP_start
+000065c0   _MCBSP_write
+000065e0   _MCBSP_xrdy
+00002798   _SetAllAudioParams
+000026a0   _SetAudioRegister
+00005000   _TIMER_open
+00005280   _TIMER_reset
+00007704   _TimerControl
+00003fe0   __CSL_init
+00006dc8   __IRQ_dispatchTable
+00006d04   __IRQ_eventTable
+00006620   __IRQ_hookFetchPacket
+00005c40   __IRQ_init
+00006d88   __IRQ_intTable
+00006ec0   __MCBSP_hDev0
+00006ec4   __MCBSP_hDev1
+00007320   __STACK_END
+00000400   __STACK_SIZE
+00006ef0   __TIMER_deviceTable
+00006f10   __TIMER_hBios
+00006f08   __TIMER_hDev0
+00006f0c   __TIMER_hDev1
+00000001   __TI_args_main
+00005f60   ___TI_cpp_init
+00006f1c   ___TI_enable_exit_profile_output
+ffffffff   ___TI_pprof_out_hndl
+ffffffff   ___TI_prof_data_size
+ffffffff   ___TI_prof_data_start
+ffffffff   ___binit__
+000076f4   ___bss__
+ffffffff   ___c_args__
+00007320   ___cinit__
+00000000   ___data__
+00000000   ___edata__
+0000771c   ___end__
+00006640   ___etext__
+ffffffff   ___pinit__
+00000000   ___text__
+00003580   __addd
+00002b00   __addf
+00006360   __args_main
+000055a0   __auto_init
+00006f14   __cleanup_ptr
+000056a0   __cmpd
+00005960   __cvtdf
+00006060   __cvtfd
+00000d80   __divd
+000021e0   __divf
+00006f18   __dtors_ptr
+00005a20   __fixdi
+00005ce0   __fixfi
+000060c0   __fltid
+00006120   __fltif
+00002f40   __frcaddd
+00005140   __frcmpyd
+00004ea0   __frcmpyd_div
+00006180   __frcmpyf
+000063a0   __frcmpyf_div
+00003260   __mpyd
+00003b40   __mpyf
+00005d80   __mpyll
+000063e0   __negd
+00004d00   __nround
+00005e20   __renormd
+00006f20   __stack
+000061e0   __subd
+00006420   __subf
+00006460   __trunc
+00006640   _a
+00006600   _abort
+00006654   _b
+00005fe0   _c_int00
+00004304   _circ_get
+000043a0   _circ_len
+00004260   _circ_put
+00005ae0   _copy_in
+000014c0   _cos
+000057a0   _exit
+000076f4   _hMcbsp0
+000076f8   _hMcbsp1
+00007708   _hT0
+00006a54   _in_array
+00004200   _init_circular_buffer
+00006c54   _input
+00007718   _last_error
+00004648   _main
+000076fc   _mcbsp1RcvEventId
+00007700   _mcbsp1XmtEventId
+00003da0   _memcpy
+00005880   _modf
+00006b54   _out_array
+00006c64   _output
+00007710   _p
+00003880   _receiver
+00002820   _setupMCBSP
+00006240   _signal_err
+00001ba0   _sin
+00000620   _sincfilter
+00006e50   _soft_timers
+0000770c   _tid0
+000064a0   _timer_int
+000039d0   _transmitter
+00002a5c   _writeData
+00006854   _x
+ffffffff   binit
+00007320   cinit
+00000000   edata
+0000771c   end
+00006640   etext
+ffffffff   pinit
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address    name
+--------   ----
+00000000   .data
+00000000   .text
+00000000   _IIR4th
+00000000   ___data__
+00000000   ___edata__
+00000000   ___text__
+00000000   edata
+00000001   __TI_args_main
+00000400   __STACK_SIZE
+00000620   _sincfilter
+00000afc   _FIR
+00000bec   _IIR
+00000d80   __divd
+000014c0   _cos
+00001ba0   _sin
+000021e0   __divf
+000026a0   _SetAudioRegister
+00002798   _SetAllAudioParams
+00002820   _setupMCBSP
+00002a5c   _writeData
+00002b00   __addf
+00002f40   __frcaddd
+00003260   __mpyd
+00003580   __addd
+00003880   _receiver
+000039d0   _transmitter
+00003b40   __mpyf
+00003da0   _memcpy
+00003fe0   __CSL_init
+00004200   _init_circular_buffer
+00004260   _circ_put
+00004304   _circ_get
+000043a0   _circ_len
+00004400   _IRQ_service
+00004648   _main
+000047e0   _IRQ_map
+00004b60   _MCBSP_reset
+00004d00   __nround
+00004ea0   __frcmpyd_div
+00005000   _TIMER_open
+00005140   __frcmpyd
+00005280   _TIMER_reset
+000053a0   _MCBSP_open
+000054a0   _MCBSP_start
+000055a0   __auto_init
+000056a0   __cmpd
+000057a0   _exit
+00005880   _modf
+00005960   __cvtdf
+00005a20   __fixdi
+00005ae0   _copy_in
+00005ba0   _MCBSP_config
+00005c40   __IRQ_init
+00005ce0   __fixfi
+00005d80   __mpyll
+00005e20   __renormd
+00005f60   ___TI_cpp_init
+00005fe0   _c_int00
+00006060   __cvtfd
+000060c0   __fltid
+00006120   __fltif
+00006180   __frcmpyf
+000061e0   __subd
+00006240   _signal_err
+000062a0   _IRQ_enable
+000062e0   _IRQ_reset
+00006320   _IRQ_resetAll
+00006360   __args_main
+000063a0   __frcmpyf_div
+000063e0   __negd
+00006420   __subf
+00006460   __trunc
+000064a0   _timer_int
+000064e0   _CSL6713_LIB_
+00006500   _IRQ_globalEnable
+00006520   _IRQ_nmiEnable
+00006540   _IRQ_setVecs
+00006560   _MCBSP_getRcvEventId
+00006580   _MCBSP_getXmtEventId
+000065a0   _MCBSP_read
+000065c0   _MCBSP_write
+000065e0   _MCBSP_xrdy
+00006600   C$$EXIT
+00006600   _abort
+00006620   __IRQ_hookFetchPacket
+00006640   ___etext__
+00006640   _a
+00006640   etext
+00006654   _b
+00006854   _x
+00006a54   _in_array
+00006b54   _out_array
+00006c54   _input
+00006c64   _output
+00006c74   _MCBSP_cfg0
+00006c94   _MCBSP_cfg1
+00006cb4   _AIC23_cfg
+00006d04   __IRQ_eventTable
+00006d88   __IRQ_intTable
+00006dc8   __IRQ_dispatchTable
+00006e50   _soft_timers
+00006ec0   __MCBSP_hDev0
+00006ec4   __MCBSP_hDev1
+00006ef0   __TIMER_deviceTable
+00006f08   __TIMER_hDev0
+00006f0c   __TIMER_hDev1
+00006f10   __TIMER_hBios
+00006f14   __cleanup_ptr
+00006f18   __dtors_ptr
+00006f1c   ___TI_enable_exit_profile_output
+00006f20   __stack
+00007320   __STACK_END
+00007320   ___cinit__
+00007320   cinit
+000076f4   $bss
+000076f4   .bss
+000076f4   ___bss__
+000076f4   _hMcbsp0
+000076f8   _hMcbsp1
+000076fc   _mcbsp1RcvEventId
+00007700   _mcbsp1XmtEventId
+00007704   _TimerControl
+00007708   _hT0
+0000770c   _tid0
+00007710   _p
+00007714   _M
+00007718   _last_error
+0000771c   ___end__
+0000771c   end
+ffffffff   ___TI_pprof_out_hndl
+ffffffff   ___TI_prof_data_size
+ffffffff   ___TI_prof_data_start
+ffffffff   ___binit__
+ffffffff   ___c_args__
+ffffffff   ___pinit__
+ffffffff   binit
+ffffffff   pinit
+
+[137 symbols]

@@ -1,0 +1,334 @@
+******************************************************************************
+               TMS320C6x Linker PC v7.4.4                      
+******************************************************************************
+>> Linked Tue May 03 13:51:54 2016
+
+OUTPUT FILE NAME:   <novel.out>
+ENTRY POINT SYMBOL: "_c_int00"  address: 00002140
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  IRAM                  00000000   00030000  000030cc  0002cf34  RWIX
+  L2RAM                 00030000   00010000  00000000  00010000  RWIX
+  EMIFCE0               80000000   10000000  00000000  10000000  RWIX
+  EMIFCE1               90000000   10000000  00000000  10000000  RWIX
+  EMIFCE2               a0000000   10000000  00000000  10000000  RWIX
+  EMIFCE3               b0000000   10000000  00000000  10000000  RWIX
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.text      0    00000000    00002540     
+                  00000000    000003c0     mcbsp.obj (.text)
+                  000003c0    000002e0     timer.obj (.text)
+                  000006a0    00000240     rts6200.lib : memcpy62.obj (.text:_memcpy)
+                  000008e0    00000220     csl6713.lib : csl.obj (.text:__CSL_init)
+                  00000b00    00000100                 : csl_mcbsp.obj (.text:_MCBSP_open)
+                  00000c00    00000200     IRQ.obj (.text:vecs)
+                  00000e00    000001e0     circbuf.obj (.text)
+                  00000fe0    000001c0     csl6713.lib : csl_irq.obj (.text:_IRQ_map)
+                  000011a0    000001c0                 : csl_irq.obj (.text:_mux2Tables)
+                  00001360    000001a0                 : csl_mcbsp.obj (.text:_MCBSP_reset)
+                  00001500    00000160     mcbsp.obj (.text:retain)
+                  00001660    00000140     csl6713.lib : csl_timer.obj (.text:_TIMER_open)
+                  000017a0    00000140     main.obj (.text)
+                  000018e0    00000140     timer.obj (.text:retain)
+                  00001a20    00000120     csl6713.lib : csl_timer.obj (.text:_TIMER_reset)
+                  00001b40    00000100                 : csl_mcbsp.obj (.text:_MCBSP_start)
+                  00001c40    00000100     rts6200.lib : autoinit.obj (.text:__auto_init)
+                  00001d40    000000e0                 : exit.obj (.text:_exit)
+                  00001e20    000000c0                 : cpy_tbl.obj (.text:_copy_in)
+                  00001ee0    000000a0     csl6713.lib : csl_mcbsp.obj (.text:_MCBSP_config)
+                  00001f80    000000a0                 : csl_irq.obj (.text:__IRQ_init)
+                  00002020    000000a0                 : csl_irq.obj (.text:_setMux)
+                  000020c0    00000080     rts6200.lib : cpp_init.obj (.text:___TI_cpp_init)
+                  00002140    00000080                 : boot.obj (.text:_c_int00)
+                  000021c0    00000060     csl6713.lib : csl_timer.obj (.text:_TIMER_configArgs)
+                  00002220    00000060     signals.obj (.text)
+                  00002280    00000040     csl6713.lib : csl_irq.obj (.text:_IRQ_enable)
+                  000022c0    00000040                 : csl_irq.obj (.text:_IRQ_reset)
+                  00002300    00000040                 : csl_irq.obj (.text:_IRQ_resetAll)
+                  00002340    00000040                 : csl_timer.obj (.text:_TIMER_start)
+                  00002380    00000040     rts6200.lib : args_main.obj (.text:__args_main)
+                  000023c0    00000020     IRQ.obj (.text)
+                  000023e0    00000020     csl6713.lib : csl.obj (.text:_CSL6713_LIB_)
+                  00002400    00000020                 : csl_irq.obj (.text:_IRQ_globalEnable)
+                  00002420    00000020                 : csl_irq.obj (.text:_IRQ_nmiEnable)
+                  00002440    00000020                 : csl_irq.obj (.text:_IRQ_setVecs)
+                  00002460    00000020                 : csl_mcbsp.obj (.text:_MCBSP_getRcvEventId)
+                  00002480    00000020                 : csl_mcbsp.obj (.text:_MCBSP_read)
+                  000024a0    00000020                 : csl_mcbsp.obj (.text:_MCBSP_write)
+                  000024c0    00000020                 : csl_mcbsp.obj (.text:_MCBSP_xrdy)
+                  000024e0    00000020                 : csl_timer.obj (.text:_TIMER_getEventId)
+                  00002500    00000020     rts6200.lib : exit.obj (.text:_abort)
+                  00002520    00000020     csl6713.lib : csl_irq.obj (.text)
+
+.data      0    00000000    00000000     UNINITIALIZED
+
+.pinit     0    00000000    00000000     UNINITIALIZED
+
+.far       0    00002540    0000043c     UNINITIALIZED
+                  00002540    00000278     mcbsp.obj (.far)
+                  000027b8    000000f4     csl6713.lib : csl_irq.obj (.far)
+                  000028ac    00000040     timer.obj (.far)
+                  000028ec    00000038     csl6713.lib : csl_mcbsp.obj (.far)
+                  00002924    00000028                 : csl.obj (.far)
+                  0000294c    00000024                 : csl_timer.obj (.far)
+                  00002970    0000000c     rts6200.lib : exit.obj (.far)
+
+.stack     0    00002980    00000400     UNINITIALIZED
+                  00002980    00000008     rts6200.lib : boot.obj (.stack)
+                  00002988    000003f8     --HOLE--
+
+.cinit     0    00002d80    00000334     
+                  00002d80    0000012c     csl6713.lib : csl_irq.obj (.cinit)
+                  00002eac    00000004     --HOLE-- [fill = 0]
+                  00002eb0    00000080     mcbsp.obj (.cinit)
+                  00002f30    00000054     csl6713.lib : csl_mcbsp.obj (.cinit)
+                  00002f84    00000004     --HOLE-- [fill = 0]
+                  00002f88    00000054     timer.obj (.cinit)
+                  00002fdc    00000004     --HOLE-- [fill = 0]
+                  00002fe0    0000004c     csl6713.lib : csl_timer.obj (.cinit)
+                  0000302c    00000004     --HOLE-- [fill = 0]
+                  00003030    0000003c                 : csl.obj (.cinit)
+                  0000306c    00000004     --HOLE-- [fill = 0]
+                  00003070    0000002c     rts6200.lib : exit.obj (.cinit)
+                  0000309c    00000004     --HOLE-- [fill = 0]
+                  000030a0    0000000c     signals.obj (.cinit)
+                  000030ac    00000004     --HOLE-- [fill = 0]
+                  000030b0    00000004     (.pad.cinit) [fill = 0]
+
+.bss       0    000030b4    0000001c     UNINITIALIZED
+                  000030b4    0000000c     mcbsp.obj (.bss)
+                  000030c0    0000000c     timer.obj (.bss)
+                  000030cc    00000004     signals.obj (.bss)
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address    name
+--------   ----
+000030b4   $bss
+000030b4   .bss
+00000000   .data
+00000000   .text
+00002500   C$$EXIT
+00002790   _AIC23_cfg
+000023e0   _CSL6713_LIB_
+00002280   _IRQ_enable
+00002400   _IRQ_globalEnable
+00000fe0   _IRQ_map
+00002420   _IRQ_nmiEnable
+000022c0   _IRQ_reset
+00002300   _IRQ_resetAll
+00000c00   _IRQ_service
+00002440   _IRQ_setVecs
+00002750   _MCBSP_cfg0
+00002770   _MCBSP_cfg1
+00001ee0   _MCBSP_config
+00002460   _MCBSP_getRcvEventId
+00000b00   _MCBSP_open
+00002480   _MCBSP_read
+00001360   _MCBSP_reset
+00001b40   _MCBSP_start
+000024a0   _MCBSP_write
+000024c0   _MCBSP_xrdy
+000000f8   _SetAllAudioParams
+00000000   _SetAudioRegister
+000021c0   _TIMER_configArgs
+000024e0   _TIMER_getEventId
+00001660   _TIMER_open
+00001a20   _TIMER_reset
+00002340   _TIMER_start
+000030c0   _TimerControl
+000008e0   __CSL_init
+000028a4   __IRQ_dispatchTable
+000027e0   __IRQ_eventTable
+00002520   __IRQ_hookFetchPacket
+00001f80   __IRQ_init
+00002864   __IRQ_intTable
+0000291c   __MCBSP_hDev0
+00002920   __MCBSP_hDev1
+00002d80   __STACK_END
+00000400   __STACK_SIZE
+0000294c   __TIMER_deviceTable
+0000296c   __TIMER_hBios
+00002964   __TIMER_hDev0
+00002968   __TIMER_hDev1
+00000001   __TI_args_main
+000020c0   ___TI_cpp_init
+00002978   ___TI_enable_exit_profile_output
+ffffffff   ___TI_pprof_out_hndl
+ffffffff   ___TI_prof_data_size
+ffffffff   ___TI_prof_data_start
+ffffffff   ___binit__
+000030b4   ___bss__
+ffffffff   ___c_args__
+00002d80   ___cinit__
+00000000   ___data__
+00000000   ___edata__
+000030d0   ___end__
+00002540   ___etext__
+ffffffff   ___pinit__
+00000000   ___text__
+00002380   __args_main
+00001c40   __auto_init
+00002970   __cleanup_ptr
+00002974   __dtors_ptr
+00002980   __stack
+00002500   _abort
+00002140   _c_int00
+00000f04   _circ_get
+00000fa0   _circ_len
+00000e60   _circ_put
+00001e20   _copy_in
+00001d40   _exit
+000030b4   _hMcbsp0
+000030b8   _hMcbsp1
+000030c4   _hT0
+00002540   _in_array
+00000538   _inc_timer
+00000e00   _init_circular_buffer
+00002740   _input
+000030cc   _last_error
+000017e8   _main
+000030bc   _mcbsp1RcvEventId
+000006a0   _memcpy
+00002640   _out_array
+00001500   _receiver
+00000508   _set_soft_timer_period
+00000180   _setupMCBSP
+000003c0   _setupTIMER0
+00002220   _signal_err
+000004b0   _soft_timer_trigger
+000028ac   _soft_timers
+00000630   _start_timer
+00000664   _stop_timer
+000030c8   _tid0
+000018e0   _timer_int
+00000328   _writeData
+ffffffff   binit
+00002d80   cinit
+00000000   edata
+000030d0   end
+00002540   etext
+ffffffff   pinit
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address    name
+--------   ----
+00000000   .data
+00000000   .text
+00000000   _SetAudioRegister
+00000000   ___data__
+00000000   ___edata__
+00000000   ___text__
+00000000   edata
+00000001   __TI_args_main
+000000f8   _SetAllAudioParams
+00000180   _setupMCBSP
+00000328   _writeData
+000003c0   _setupTIMER0
+00000400   __STACK_SIZE
+000004b0   _soft_timer_trigger
+00000508   _set_soft_timer_period
+00000538   _inc_timer
+00000630   _start_timer
+00000664   _stop_timer
+000006a0   _memcpy
+000008e0   __CSL_init
+00000b00   _MCBSP_open
+00000c00   _IRQ_service
+00000e00   _init_circular_buffer
+00000e60   _circ_put
+00000f04   _circ_get
+00000fa0   _circ_len
+00000fe0   _IRQ_map
+00001360   _MCBSP_reset
+00001500   _receiver
+00001660   _TIMER_open
+000017e8   _main
+000018e0   _timer_int
+00001a20   _TIMER_reset
+00001b40   _MCBSP_start
+00001c40   __auto_init
+00001d40   _exit
+00001e20   _copy_in
+00001ee0   _MCBSP_config
+00001f80   __IRQ_init
+000020c0   ___TI_cpp_init
+00002140   _c_int00
+000021c0   _TIMER_configArgs
+00002220   _signal_err
+00002280   _IRQ_enable
+000022c0   _IRQ_reset
+00002300   _IRQ_resetAll
+00002340   _TIMER_start
+00002380   __args_main
+000023e0   _CSL6713_LIB_
+00002400   _IRQ_globalEnable
+00002420   _IRQ_nmiEnable
+00002440   _IRQ_setVecs
+00002460   _MCBSP_getRcvEventId
+00002480   _MCBSP_read
+000024a0   _MCBSP_write
+000024c0   _MCBSP_xrdy
+000024e0   _TIMER_getEventId
+00002500   C$$EXIT
+00002500   _abort
+00002520   __IRQ_hookFetchPacket
+00002540   ___etext__
+00002540   _in_array
+00002540   etext
+00002640   _out_array
+00002740   _input
+00002750   _MCBSP_cfg0
+00002770   _MCBSP_cfg1
+00002790   _AIC23_cfg
+000027e0   __IRQ_eventTable
+00002864   __IRQ_intTable
+000028a4   __IRQ_dispatchTable
+000028ac   _soft_timers
+0000291c   __MCBSP_hDev0
+00002920   __MCBSP_hDev1
+0000294c   __TIMER_deviceTable
+00002964   __TIMER_hDev0
+00002968   __TIMER_hDev1
+0000296c   __TIMER_hBios
+00002970   __cleanup_ptr
+00002974   __dtors_ptr
+00002978   ___TI_enable_exit_profile_output
+00002980   __stack
+00002d80   __STACK_END
+00002d80   ___cinit__
+00002d80   cinit
+000030b4   $bss
+000030b4   .bss
+000030b4   ___bss__
+000030b4   _hMcbsp0
+000030b8   _hMcbsp1
+000030bc   _mcbsp1RcvEventId
+000030c0   _TimerControl
+000030c4   _hT0
+000030c8   _tid0
+000030cc   _last_error
+000030d0   ___end__
+000030d0   end
+ffffffff   ___TI_pprof_out_hndl
+ffffffff   ___TI_prof_data_size
+ffffffff   ___TI_prof_data_start
+ffffffff   ___binit__
+ffffffff   ___c_args__
+ffffffff   ___pinit__
+ffffffff   binit
+ffffffff   pinit
+
+[105 symbols]
